@@ -1,0 +1,24 @@
+.toast {
+    position: absolute;
+    left: 450px;
+    min-width: 300px;
+  }
+  
+  .toast-header {
+    background-color: #f8f9fa;
+  }
+  
+  .toast-body {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .btn-link {
+    text-decoration: none;
+    color: #0d6efd;
+  }
+  
+  .btn-link:hover {
+    text-decoration: underline;
+  }

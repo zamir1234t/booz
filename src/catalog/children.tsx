@@ -1,12 +1,12 @@
-import React, { useState } from 'react';
-import Register from '../components/Register';
-import { Outlet, Link } from 'react-router-dom';
-import '../scss/children.scss';
-import Childre from '../catalogCard/childre';
+import React, { useState } from "react";
+import Register from "../components/Register";
+import { Outlet, Link } from "react-router-dom";
+import "../scss/children.scss";
+import Childre from "../catalogCard/childre";
 
 function Children() {
   const [registerOpen, setRegisterOpen] = useState(false);
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState("");
   const openRegister = () => setRegisterOpen(true);
   const closeRegister = () => setRegisterOpen(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -15,7 +15,7 @@ function Children() {
   const toggleMenu = () => setMenu((prev) => !prev);
 
   const scroll = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -33,12 +33,12 @@ function Children() {
               <p className="order-text">(для заказа)</p>
             </div>
 
-            <div className={`acti ${menu ? 'show' : ''}`}>
+            <div className={`acti ${menu ? "show" : ""}`}>
               <ul>
                 <li>Акции</li>
                 <li>как купить</li>
                 <li>
-                  <Link to='/company'>компания</Link>
+                  <Link to="/company">компания</Link>
                 </li>
                 <li>контакты</li>
               </ul>
@@ -49,7 +49,9 @@ function Children() {
                 <i className="fa-solid fa-globe"></i>
                 <button className="button">RU</button>
                 <div className="dropdown-content">
-                  <a id="top" href="">RU</a>
+                  <a id="top" href="">
+                    RU
+                  </a>
                 </div>
               </div>
               <Register
@@ -76,103 +78,151 @@ function Children() {
                 <div className="column">
                   <h4>Подобрать подарок</h4>
                   <ul>
-                    <li><Link to='/catalog'>Для женщин</Link></li>
-                    <li><Link to='/men'>Для мужчин</Link></li>
-                    <li><Link to='/children'>Для детей</Link></li>
+                    <li>
+                      <Link to="/catalog">Для женщин</Link>
+                    </li>
+                    <li>
+                      <Link to="/men">Для мужчин</Link>
+                    </li>
+                    <li>
+                      <Link to="/children">Для детей</Link>
+                    </li>
                   </ul>
                 </div>
                 <div className="column">
                   <h4>Развлечения</h4>
                   <ul>
-                    <li><Link to='/games'>Настольные игры</Link></li>
-                    <li><Link to='/puzzles'>Головоломки</Link></li>
-                    <li><Link to='/Antistress'>Антистресс</Link></li>
+                    <li>
+                      <Link to="/games">Настольные игры</Link>
+                    </li>
+                    <li>
+                      <Link to="/puzzles">Головоломки</Link>
+                    </li>
+                    <li>
+                      <Link to="/Antistress">Антистресс</Link>
+                    </li>
                   </ul>
                 </div>
                 <div className="column">
                   <h4>Электроника</h4>
                   <ul>
-                    <li><Link to=''>Часы</Link></li>
-                    <li><Link to=''>Аудио</Link></li>
-                    <li><Link to=''>другая Электроника</Link></li>
+                    <li>
+                      <Link to="">Часы</Link>
+                    </li>
+                    <li>
+                      <Link to="">Аудио</Link>
+                    </li>
+                    <li>
+                      <Link to="">другая Электроника</Link>
+                    </li>
                   </ul>
                 </div>
                 <div className="column">
                   <h4>Ручная работа</h4>
                   <ul>
-                    <li><Link to=''>куклы</Link></li>
-                    <li><Link to=''>вязанные</Link></li>
+                    <li>
+                      <Link to="">куклы</Link>
+                    </li>
+                    <li>
+                      <Link to="">вязанные</Link>
+                    </li>
                   </ul>
                 </div>
                 <div className="column">
                   <h4>Разное</h4>
                   <ul>
-                    <li><Link to=''>Открытки</Link></li>
-                    <li><Link to=''>конветы</Link></li>
-                    <li><Link to=''>копилки</Link></li>
-                    <li><Link to=''>стикеры</Link></li>
-                    <li><Link to=''>магниты</Link></li>
+                    <li>
+                      <Link to="">Открытки</Link>
+                    </li>
+                    <li>
+                      <Link to="">конветы</Link>
+                    </li>
+                    <li>
+                      <Link to="">копилки</Link>
+                    </li>
+                    <li>
+                      <Link to="">стикеры</Link>
+                    </li>
+                    <li>
+                      <Link to="">магниты</Link>
+                    </li>
                   </ul>
                 </div>
                 <div className="column">
                   <h4>Экспедиция</h4>
                   <ul>
-                    <li><Link to=''>Фонари</Link></li>
-                    <li><Link to=''>Ножи & multitool (мультиинструмент)</Link></li>
+                    <li>
+                      <Link to="">Фонари</Link>
+                    </li>
+                    <li>
+                      <Link to="">Ножи & multitool (мультиинструмент)</Link>
+                    </li>
                   </ul>
                 </div>
               </div>
             </div>
 
             <div className="inputLocal">
-  <div className="search">
-    <input
-      type="text"
-      placeholder="Поиск"
-      value={searchTerm}
-      onChange={handleSearch}
-    />
-    {searchTerm && (
-      <div className="search-dropdown">
-        {childrenCard.filter(card =>
-          card.title.toLowerCase().includes(searchTerm.toLowerCase())
-        ).length > 0 ? (
-          childrenCard
-            .filter(card =>
-              card.title.toLowerCase().includes(searchTerm.toLowerCase())
-            )
-            .map((card) => (
-              <div key={card.id} 
-              className="search-item d-flex" 
-              
-              onClick={() =>{
-                const elemen =document.getElementById(`card-${card.id}`)
-                if (elemen) {
-                  elemen.scrollIntoView({behavior: 'smooth', block: 'start'})
-                }
-              }}
-              
-              >
-                <img
-                  src={card.img}
-                  alt={card.title}
-                  style={{ width: '40px', height: '40px', marginRight: '10px' }}
+              <div className="search">
+                <input
+                  type="text"
+                  placeholder="Поиск"
+                  value={searchTerm}
+                  onChange={handleSearch}
                 />
-                <span>{card.title}</span>
+                {searchTerm && (
+                  <div className="search-dropdown">
+                    {childrenCard.filter((card) =>
+                      card.title
+                        .toLowerCase()
+                        .includes(searchTerm.toLowerCase())
+                    ).length > 0 ? (
+                      childrenCard
+                        .filter((card) =>
+                          card.title
+                            .toLowerCase()
+                            .includes(searchTerm.toLowerCase())
+                        )
+                        .map((card) => (
+                          <div
+                            key={card.id}
+                            className="search-item d-flex"
+                            onClick={() => {
+                              const elemen = document.getElementById(
+                                `card-${card.id}`
+                              );
+                              if (elemen) {
+                                elemen.scrollIntoView({
+                                  behavior: "smooth",
+                                  block: "start",
+                                });
+                              }
+                            }}
+                          >
+                            <img
+                              src={card.img}
+                              alt={card.title}
+                              style={{
+                                width: "40px",
+                                height: "40px",
+                                marginRight: "10px",
+                              }}
+                            />
+                            <span>{card.title}</span>
+                          </div>
+                        ))
+                    ) : (
+                      <div className="search-item">напишите правильно</div>
+                    )}
+                  </div>
+                )}
               </div>
-            ))
-        ) : (
-          <div className="search-item">напишите правильно</div>
-        )}
-      </div>
-    )}
-  </div>
-</div>
+            </div>
 
             <div className="icons">
               <div className="right">
                 <i className="fa-solid fa-chart-simple"></i>
-                <Link to='/favorites'>
+                <Link to="/favorites">
                   <i className="fa-regular fa-heart"></i>
                 </Link>
                 <Link to="/store">
@@ -183,10 +233,18 @@ function Children() {
           </div>
 
           <div className="content-overlay">
-            <p style={{ textAlign: 'center', fontSize: '30px' }}>подарки для детей купить в баку</p>
+            <p style={{ textAlign: "center", fontSize: "30px" }}>
+              подарки для детей купить в баку
+            </p>
             <br />
             <p className="subtitle">
-              Дарить подарки детям – одна из самых приятных вещей в мире! Искренняя, неподдельная радость в глазах малыша доставляет неописуемый восторг и согревает сердце. Однако, чтобы купить действительно классный подарок ребенку, необходимо как следует постараться – в Баку выбор презентов достаточно широк, но только у нас вы найдете самые оригинальные и полезные вещички, которые понравятся любому малышу.
+              Дарить подарки детям – одна из самых приятных вещей в мире!
+              Искренняя, неподдельная радость в глазах малыша доставляет
+              неописуемый восторг и согревает сердце. Однако, чтобы купить
+              действительно классный подарок ребенку, необходимо как следует
+              постараться – в Баку выбор презентов достаточно широк, но только у
+              нас вы найдете самые оригинальные и полезные вещички, которые
+              понравятся любому малышу.
             </p>
           </div>
         </div>
@@ -196,7 +254,9 @@ function Children() {
       <div className="footer-local my-5 d-flex">
         <div className="bac-color">
           <div className="button-wit">
-            <button id='btn' type='submit'>подписаться на рассылку</button>
+            <button id="btn" type="submit">
+              подписаться на рассылку
+            </button>
             <i className="fa-brands fa-telegram"></i>
           </div>
         </div>
@@ -216,16 +276,19 @@ function Children() {
         </div>
         <div className="confik">
           <i className="fa-solid fa-book-open">
-            <span>Политика <br /> конфиденциальности</span>
+            <span>
+              Политика <br /> конфиденциальности
+            </span>
           </i>
         </div>
       </div>
-      <button className='topButton' onClick={scroll}>↑</button>
+      <button className="topButton" onClick={scroll}>
+        ↑
+      </button>
     </>
   );
 }
 
-
-import { childrenCard } from '../catalogCard/childre';
+import { childrenCard } from "../catalogCard/childre";
 
 export default Children;

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import Register from '../components/Register';
 import { useCart } from '../context/greatecontext';
 import { useFavorites } from '../context/favoriteContext';
@@ -28,6 +28,8 @@ function Store() {
   const { favorites, addToFavorites, removeFromFavorites } = useFavorites();
   const { recentlyViewed, clearRecentlyViewed } = useRecentlyViewed();
   const [promoMessage, setPromoMessage] = useState('');
+
+  
 
   const promoCodes: { [key: string]: number } = {
     keYWellY: 10,
@@ -91,6 +93,17 @@ function Store() {
       });
     }
   };
+
+  // удаление всех товаров разом из карзины 
+ const handleClearCart = useCallback(() => {
+  [...cartItems].forEach((item, i) => {
+    setTimeout(() => removeFromCart(item.id), i * 10);
+  });
+}, [cartItems, removeFromCart]); if (cartItems.length === 0) {
+  localStorage.setItem('cart', JSON.stringify([]));
+  console.log(cartItems.length === 0 && handleClearCart());
+  
+}
 
   return (
     <>
@@ -311,6 +324,7 @@ function Store() {
               </div>
               <div className="cart-items">
                 <h2>Товары в корзине</h2>
+                <button onClick={() => handleClearCart()}>X</button>
                 {cartItems.map((item) => (
                   <div className="cart-item" key={item.id}>
                     <div className="item-discount">−20%</div>

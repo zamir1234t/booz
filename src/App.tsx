@@ -1,39 +1,51 @@
-import  { useEffect, useState } from 'react';
-import './scss/App.scss';
-import Register from './components/Register';
-import Header from './Header';
-import { Outlet, Link } from 'react-router-dom';
-import Footer from './footer';
-import { SearchProvider } from './api/search';
-import { cards } from './cards/cardes';
+import { useEffect, useState } from "react";
+import "./scss/App.scss";
+import Register from "./components/Register";
+import Header from "./Header";
+import { Outlet, Link } from "react-router-dom";
+import Footer from "./footer";
+import { SearchProvider } from "./api/search";
+import { cards } from "./cards/cardes";
+import { useCart } from "./context/greatecontext";
 
 function App() {
   const [registerOpen, setRegisterOpen] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [menu, setMenu] = useState(false);
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState("");
+  const { cartItems } = useCart();
 
   const openRegister = () => setRegisterOpen(true);
   const closeRegister = () => setRegisterOpen(false);
   const togglePassword = () => setShowPassword((prev) => !prev);
   const toggleMenu = () => setMenu((prev) => !prev);
 
- 
-useEffect(() => {
-  const handleClickOutside = (event: MouseEvent) => {
-    if (
-      menu &&
-      !(event.target as HTMLElement).closest('.acti') &&
-      !(event.target as HTMLElement).closest('.icon-gam')
-    ) {
-      setMenu(false);
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        menu &&
+        !(event.target as HTMLElement).closest(".acti") &&
+        !(event.target as HTMLElement).closest(".icon-gam")
+      ) {
+        setMenu(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [menu]);
+
+  window.addEventListener("scroll", () => {
+    const catalog = document.querySelector(".catalog-wrapper") as HTMLElement;
+    if (window.scrollY > 100) {
+      catalog.style.position = "fixed";
+      catalog.style.top = "0";
+      catalog.style.backgroundColor = "white";
+    } else if (window.scrollY < 100) {
+      catalog.style.position = "static";
+      catalog.style.backgroundColor = "transparent";
     }
-  };
-
-  document.addEventListener('mousedown', handleClickOutside);
-  return () => document.removeEventListener('mousedown', handleClickOutside);
-}, [menu]);
-
+  });
   return (
     <SearchProvider searchTerm={searchTerm} setSearchTerm={setSearchTerm}>
       <main>
@@ -44,7 +56,7 @@ useEffect(() => {
             <p className="order-text">(для заказа)</p>
           </div>
 
-          <div className={`acti ${menu ? 'show' : ''}`}>
+          <div className={`acti ${menu ? "show" : ""}`}>
             <ul>
               <li>Акции</li>
               <li>как купить</li>
@@ -60,7 +72,9 @@ useEffect(() => {
               <i className="fa-solid fa-globe"></i>
               <button className="button">RU</button>
               <div className="dropdown-content">
-                <a id="top" href="">RU</a>
+                <a id="top" href="">
+                  RU
+                </a>
               </div>
             </div>
             <Register
@@ -76,7 +90,7 @@ useEffect(() => {
 
         <div className="catalog-wrapper d-flex">
           <img
-            src="https://boon.az/upload/CMax/a2b/a2bedd7f8644e940e362ccd9d774e3f8.png"
+            src="/upload/CMax/a2b/a2bedd7f8644e940e362ccd9d774e3f8.png"
             alt="icon"
           />
           <div className="catalog-menu">
@@ -179,12 +193,14 @@ useEffect(() => {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
-              
+
               {searchTerm && (
                 <div className="holo-autocomplete">
                   {cards
                     .filter((card) =>
-                      card.title.toLowerCase().includes(searchTerm.toLowerCase())
+                      card.title
+                        .toLowerCase()
+                        .includes(searchTerm.toLowerCase())
                     )
                     .slice(0, 5)
                     .map((card, index) => (
@@ -193,9 +209,14 @@ useEffect(() => {
                         className={`holo-card holo-card-${index}`}
                         onClick={() => {
                           setSearchTerm(card.title);
-                          const element = document.getElementById(`card-${card.id}`);
+                          const element = document.getElementById(
+                            `card-${card.id}`
+                          );
                           if (element) {
-                            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            element.scrollIntoView({
+                              behavior: "smooth",
+                              block: "start",
+                            });
                           }
                         }}
                       >
@@ -221,9 +242,26 @@ useEffect(() => {
               <Link to="/favorites">
                 <i className="fa-regular fa-heart"></i>
               </Link>
-              <Link to="/store">
-                <i className="fa-duotone fa-solid fa-cart-plus"></i>
-              </Link>
+              <div className="cart-wrapper">
+                <Link to="/store">
+                  <i className="fa-duotone fa-solid fa-cart-plus"></i>
+                </Link>
+
+                <div className="cart-dropdown">
+                  {cartItems.length === 0 ? (
+                    <strong>ваша корзина пуста пажалуйста наберите что-то </strong>
+                  ) : (
+                    <ul>
+                      {cartItems.map((item) => (
+                        <li key={item.id}>
+                          <img src={item.img} alt={item.title} width={50} />
+                          <span>{item.title}</span> x <span>{item.count}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
         </div>

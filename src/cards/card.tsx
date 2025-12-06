@@ -1,8 +1,7 @@
-import  { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import './card.scss';
 import { useCart } from '../context/greatecontext';
 import { useFavorites } from '../context/favoriteContext';
-
 
 export interface CardItem {
   id: number;
@@ -15,13 +14,29 @@ export interface CardItem {
   category?: string;
 }
 
-function Card({ id, title, img, text, AZN, discount, azn,  }: CardItem) {
+function Card({ id, title, img, text, AZN, discount, azn }: CardItem) {
   const { addToCart } = useCart();
   const { favorites, addToFavorites, removeFromFavorites } = useFavorites();
   const [count, setCount] = useState<number>(1);
   const [rating, setRating] = useState<number>(0);
-  const price = parseFloat(AZN.replace(',', '.'));
-  const total = (count * price).toFixed(2);
+
+  // Очистка и парсинг цены из AZN
+  const parsePrice = (priceStr: string): number => {
+    const cleanPrice = priceStr.replace(/[^0-9.,]/g, '').replace(',', '.'); 
+    const price = parseFloat(cleanPrice);
+    if (isNaN(price)) {
+      console.error('Неверный формат цены:', priceStr, '-> Очищено:', cleanPrice);
+      return 0;
+    }
+    return price;
+  };
+
+  // Вычисление общей стоимости с использованием useMemo
+  const total = useMemo(() => {
+    const price = parsePrice(AZN);
+    console.log('Calculating total - Count:', count, 'Price:', price, 'Total:', count * price);
+    return (count * price).toFixed(2);
+  }, [count, AZN]);
 
   const KEY = `rating${id}`;
 
@@ -42,8 +57,15 @@ function Card({ id, title, img, text, AZN, discount, azn,  }: CardItem) {
     }
   };
 
-  const increment = () => setCount((prev) => prev + 1);
-  const decrement = () => setCount((prev) => (prev > 1 ? prev - 1 : 1));
+  const increment = () => {
+    console.log('Increment clicked');
+    setCount((prev) => prev + 1);
+  };
+
+  const decrement = () => {
+    console.log('Decrement clicked');
+    setCount((prev) => (prev > 1 ? prev - 1 : 1));
+  };
 
   const handleAddToCart = () => {
     addToCart({
@@ -51,8 +73,8 @@ function Card({ id, title, img, text, AZN, discount, azn,  }: CardItem) {
       title,
       img,
       AZN,
-      discount: discount.toFixed(2), 
-      count, 
+      discount: discount.toFixed(2),
+      count,
     });
   };
 

@@ -33,6 +33,7 @@ interface CartContextType {
   clearLastOrder: () => void;
 }
 
+
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -58,6 +59,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (localLastOrder) {
       setLastOrder(JSON.parse(localLastOrder));
     }
+    
   }, []);
 
   useEffect(() => {
@@ -142,6 +144,8 @@ export const useCart = () => {
   const context = useContext(CartContext);
   if (!context) {
     throw new Error('useCart must be used within a CartProvider');
+    console.log(context);
+    
   }
   return context;
 };

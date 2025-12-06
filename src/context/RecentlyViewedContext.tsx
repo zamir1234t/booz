@@ -1,4 +1,5 @@
-
+// import {client as sanityClient} from '../sanity';
+import React from'react';
 import { createContext, useContext, useState, useEffect } from 'react';
 
 interface Product {
@@ -20,6 +21,8 @@ const RecentlyViewedContext = createContext<RecentlyViewedContextType | undefine
 export const RecentlyViewedProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [recentlyViewed, setRecentlyViewed] = useState<Product[]>(() => {
     const saved = localStorage.getItem('recentlyViewed');
+    console.log(saved);
+    
     return saved ? JSON.parse(saved) : [];
   });
 
